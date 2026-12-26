@@ -40,3 +40,10 @@ Reviewed actual 3D frames on a desktop and phone, corrected the slider styling a
 The first local browser run competed with Blender and the build. It was interrupted after timeouts. Added focused process tests for both user-controlled and scroll-driven motion. The first build passed. Fixed a test-only TypeScript DOM type, then started a fresh release build. Continue by checking the final run and the production URL before delivery.
 
 The completed dark studio loop is a silent 72-frame, 864 × 576 H.264 export at 16 fps. The final typecheck passed. No secrets are tracked.
+
+### 06 · Release verification in the new workspace
+The owner requested continuation from checkpoint 05, permission to install needed dependencies, and ordered demo links after review. Fetched main at 070d3b8. UI UX Pro Max was already present. Used Node 24 and a writable temporary npm cache after the default cache failed. Production build and typecheck passed. All 26 local Playwright tests passed in desktop and mobile Chromium, including scroll, manual controls, both keychains, fallback rendering, playback, cart and WhatsApp drafts. A separate local server with temporary credentials confirmed anonymous writes returned 401, login worked and logout cleared the cookie.
+
+Vercel production matched 070d3b8. Checked the homepage and admin responses, confirmed eight public items and anonymous Supabase mode, and reviewed live hero screenshots at 390 and 1440 px with no horizontal overflow. Chromium rejected the workspace certificate chain. Used a temporary browser-only HTTPS exception for public checks after curl succeeded with verification enabled. No cloud credentials entered, catalogue writes or WhatsApp messages.
+
+All 12 live storefront checks passed on desktop and mobile. No application edits needed. Next verify authenticated production admin access with owner credentials in a trusted browser, then replace illustrations with approved photos and confirm seller details before customer launch.
