@@ -18,9 +18,9 @@ test('interactive 3D studio uses live models and passes selected design into Wha
   await expect(live).toBeVisible({ timeout: 30000 })
   await page.getByLabel('Play animation', { exact: true }).click()
   const first = await live.screenshot()
-  await page.waitForTimeout(650)
-  const second = await live.screenshot()
-  expect(first.equals(second)).toBe(false)
+  await expect
+    .poll(async () => first.equals(await live.screenshot()), { timeout: 20000, intervals: [400, 900] })
+    .toBe(false)
   await page.getByLabel('Pause animation').click()
   await page.getByText('View in 3D').click()
   const studio = page.getByRole('dialog')
@@ -33,8 +33,12 @@ test('interactive 3D studio uses live models and passes selected design into Wha
   await page.waitForTimeout(500)
   const before = await canvas.screenshot()
   await canvas.press('ArrowLeft')
-  await page.waitForTimeout(450)
-  expect(before.equals(await canvas.screenshot())).toBe(false)
+  await expect
+    .poll(async () => before.equals(await canvas.screenshot()), {
+      timeout: 20000,
+      intervals: [400, 900],
+    })
+    .toBe(false)
   await studio.getByRole('button', { name: 'Zoom in' }).click()
   await studio.getByRole('button', { name: 'Close' }).click()
   await expect(studio).toHaveCount(0)

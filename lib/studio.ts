@@ -212,12 +212,12 @@ export async function startStudio(
     }
     groups.forEach((group, i) => {
       const s = shadows[i]
-      if (!s.visible) return
+      if (!group.visible) return
       s.position.copy(viewer ? group.position : original[i]).applyAxisAngle(camera.up, models.rotation.y)
       s.position.y = -0.008
       s.position.x += 0.07
       s.position.z -= 0.035
-      s.visible = groups[i].visible && angle > 0
+      s.visible = angle > 0
       s.material.opacity = viewer && i === 3 ? 0.42 : i === 3 ? 0.63 : 0.69
     })
     camera.position.set(0, center + Math.sin(angle) * 14, Math.cos(angle) * 14)
