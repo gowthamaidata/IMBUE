@@ -1,5 +1,7 @@
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/manrope'
+import '@fontsource-variable/playfair-display'
+import '@fontsource-variable/playfair-display/wght-italic.css'
 import './base.css'
 import type { Metadata } from 'next'
 export const metadata: Metadata = {

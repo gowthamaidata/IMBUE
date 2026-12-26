@@ -1,6 +1,8 @@
+import Sketch from './Sketch'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowRight,
+  Box,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -14,6 +16,9 @@ import {
 } from 'lucide-react'
 import { category, money, order, summary, whatsapp, type Line } from '@/lib/shop'
 import type { Product } from '@/lib/types'
+import { productModels } from '@/lib/product-models'
+import { ProductModel } from './ProductModel'
+import modelStyles from './ProductModel.module.css'
 
 export function Brand() {
   return (
@@ -84,10 +89,21 @@ export function Modal({
 }
 
 export function Picture({ p, index = 0 }: { p: Product; index?: number }) {
+  const model = productModels.get(p.id)
+  if (model && !p.images[index])
+    return (
+      <div className={modelStyles.preview}>
+        <img className="photo" src={model.poster} alt={p.name + ' sample render'} loading="lazy" />
+        <span className={modelStyles.badge}>
+          <Box size={14} />
+          3D preview
+        </span>
+      </div>
+    )
   if (p.images[index]) return <img className="photo" src={p.images[index]} alt={p.name} loading="lazy" />
   return (
     <div className={'awaiting ' + category(p.category).tone} aria-label="Product photo coming soon">
-      <img width="62" src="/mark.svg" alt="" />
+      <Sketch id={p.id} />
       <span>Photo coming soon</span>
     </div>
   )
@@ -139,43 +155,53 @@ export function ProductView({
     [colour, setColour] = useState(existing?.colour ?? ''),
     [notes, setNotes] = useState(existing?.notes ?? '')
   const line = { id: p.id, qty, colour: colour.trim(), notes: notes.trim() }
+  const asset = productModels.get(p.id)
+  const media = (
+    <>
+      <div className={zoom ? 'magnify' : ''}>
+        <Picture p={p} index={index} />
+      </div>
+      {!!p.images.length && (
+        <button
+          className="icon zoom"
+          onClick={() => toggle(!zoom)}
+          aria-label={zoom ? 'Zoom out' : 'Zoom in'}
+        >
+          {zoom ? <ZoomOut /> : <ZoomIn />}
+        </button>
+      )}
+      {p.images.length > 1 && (
+        <div className="slider">
+          <button
+            className="icon"
+            aria-label="Previous photo"
+            onClick={() => select((index + p.images.length - 1) % p.images.length)}
+          >
+            <ChevronLeft />
+          </button>
+          <span>
+            {index + 1} / {p.images.length}
+          </span>
+          <button
+            className="icon"
+            aria-label="Next photo"
+            onClick={() => select((index + 1) % p.images.length)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      )}
+    </>
+  )
   return (
     <div className="product-focus">
-      <div className="gallery">
-        <div className={zoom ? 'magnify' : ''}>
-          <Picture p={p} index={index} />
-        </div>
-        {!!p.images.length && (
-          <button
-            className="icon zoom"
-            onClick={() => toggle(!zoom)}
-            aria-label={zoom ? 'Zoom out' : 'Zoom in'}
-          >
-            {zoom ? <ZoomOut /> : <ZoomIn />}
-          </button>
-        )}
-        {p.images.length > 1 && (
-          <div className="slider">
-            <button
-              className="icon"
-              aria-label="Previous photo"
-              onClick={() => select((index + p.images.length - 1) % p.images.length)}
-            >
-              <ChevronLeft />
-            </button>
-            <span>
-              {index + 1} / {p.images.length}
-            </span>
-            <button
-              className="icon"
-              aria-label="Next photo"
-              onClick={() => select((index + 1) % p.images.length)}
-            >
-              <ChevronRight />
-            </button>
-          </div>
-        )}
-      </div>
+      {asset ? (
+        <ProductModel asset={asset} name={p.name} colour={colour} choose={setColour}>
+          {media}
+        </ProductModel>
+      ) : (
+        <div className="gallery">{media}</div>
+      )}
       <section className="product-copy">
         <div className="eyebrow">{category(p.category).label}</div>
         <h2>{p.name}</h2>

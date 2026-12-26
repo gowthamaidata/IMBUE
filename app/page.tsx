@@ -1,6 +1,7 @@
 import { getProducts } from '@/lib/server'
 import Store from '@/components/Store'
 import './shop.css'
+import './cinema.css'
 
 export const dynamic = 'force-dynamic'
 

@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## IMBUE project continuity
+
+Read [HANDOFF.md](HANDOFF.md) before starting any work. Continue from its latest checkpoint, preserve previous entries and append new user requests, decisions, edits, verification, blockers and next steps there throughout your work. Include its update in the commit. Never record secrets.

@@ -5,13 +5,14 @@ import {
   ArrowUpRight,
   ChevronDown,
   Heart,
-  Layers,
+  ArrowDown,
   Menu,
-  PenTool,
   Search,
   ShoppingBag,
   Trash2,
 } from 'lucide-react'
+import PrintStory from './PrintStory'
+import { BlurText } from './BlurText'
 import StudioView from './Studio'
 import type { Product } from '@/lib/types'
 import {
@@ -228,36 +229,33 @@ export default function Store({ products }: { products: Product[] }) {
           <div className="wrap stage">
             <div className="lead">
               <div className="kicker">
-                <Layers size={19} />
-                3D PRINTING STUDIO
+                <span className="rule" /> 3D printing studio
               </div>
               <h1>
-                Your ideas,
-                <br />
-                <span>
-                  in 3D.
-                  <svg viewBox="0 0 60 56" aria-hidden>
-                    <path d="M9 29 22 5m5 32 25-17M33 50l22-2" />
-                  </svg>
-                </span>
+                <BlurText text="Your ideas," /> <br />
+                <em>
+                  <BlurText text="in 3D." delay={180} />
+                </em>
               </h1>
               <p>
-                Explore 3D-printed gifts, home decor and everyday essentials, or bring your own design to
-                life.
+                Personalised gifts, home decor and everyday objects. Choose a design or bring your own.
               </p>
               <div className="cta">
                 <button className="pill primary" onClick={() => browse()}>
                   Shop collection <ArrowRight size={20} />
                 </button>
                 <button className="pill outline" onClick={() => open('custom')}>
-                  <PenTool size={18} />
-                  Custom order
+                  Custom order <ArrowUpRight size={18} />
                 </button>
               </div>
+              <a className="scroll-cue micro" href="#process">
+                <ArrowDown size={16} /> Explore the process
+              </a>
             </div>
             <StudioView hidden={!!panel} />
           </div>
         </div>
+        <PrintStory />
         <section id="categories" className="wrap categories">
           <div className="section-title">
             <h2>Shop by category</h2>
@@ -268,9 +266,15 @@ export default function Store({ products }: { products: Product[] }) {
           <div className="tiles">
             {groups.map((name) => {
               const { label, tone, art } = category(name)
+              const count = products.filter((p) => p.category === name).length
               return (
                 <button className={'tile ' + tone} key={name} onClick={() => browse(name)}>
-                  <span>{label}</span>
+                  <div className="tile-text">
+                    <span>{label}</span>
+                    <small>
+                      {count} {count === 1 ? 'product' : 'products'}
+                    </small>
+                  </div>
                   <div className="arrow">
                     <ArrowUpRight size={19} />
                   </div>

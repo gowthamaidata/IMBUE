@@ -76,81 +76,98 @@ function PlayButton({ paused, click }: { paused: boolean; click: () => void }) {
 }
 
 export default function StudioView({ hidden }: { hidden: boolean }) {
-  const [live, activate] = useState(false),
-    [paused, pause] = useState(true)
-  const [loaded, show] = useState(false),
-    [unavailable, fail] = useState(false)
-  const [viewer, view] = useState(false),
-    [model, select] = useState(0)
-  const [colour, paint] = useState(0),
-    [zoom, scale] = useState(1)
-  const [failed, warn] = useState(false),
-    [rotating, spin] = useState(true)
+  const movie = useRef<HTMLVideoElement>(null)
+  const [paused, pause] = useState(true)
+  const [visible, inView] = useState(false)
+  const [movieError, breakMovie] = useState(false)
+  const [viewer, view] = useState(false)
+  const [model, select] = useState(0)
+  const [colour, paint] = useState(0)
+  const [zoom, scale] = useState(1)
+  const [failed, warn] = useState(false)
+  const [rotating, spin] = useState(false)
   useEffect(() => {
-    const media = matchMedia('(prefers-reduced-motion: reduce)')
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-      ?.saveData
-    const enable = () => {
-      pause(media.matches || !!saveData)
-      spin(!media.matches)
+    const el = movie.current!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    const respectMotion = () => {
+      pause(reduced.matches || !!save)
+      spin(false)
     }
-    enable()
-    if (!saveData) activate(true)
-    media.addEventListener('change', enable)
-    return () => media.removeEventListener('change', enable)
+    respectMotion()
+    let onscreen = false
+    function check() {
+      inView(onscreen && !document.hidden)
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        onscreen = entry.isIntersecting
+        check()
+      },
+      { threshold: 0.12 },
+    )
+    io.observe(el)
+    reduced.addEventListener('change', respectMotion)
+    document.addEventListener('visibilitychange', check)
+    return () => {
+      io.disconnect()
+      reduced.removeEventListener('change', respectMotion)
+      document.removeEventListener('visibilitychange', check)
+    }
   }, [])
+  useEffect(() => {
+    const el = movie.current
+    if (!el) return
+    if (paused || !visible || hidden || viewer || movieError) {
+      el.pause()
+      return
+    }
+    let pending = true
+    el.play().catch(() => {
+      if (pending) pause(true)
+    })
+    return () => {
+      pending = false
+    }
+  }, [paused, visible, hidden, viewer, movieError])
   function open() {
-    activate(true)
+    select(0)
+    paint(0)
+    scale(1)
+    spin(false)
     view(true)
     warn(false)
   }
   return (
     <>
-      <div className={'studio ' + (loaded && !unavailable ? 'is-live' : '')}>
-        <img
-          className="still"
-          src="/studio.webp"
-          alt="Illustration of a 3D-printed vase, a succulent planter, an elephant and a star charm"
-          fetchPriority="high"
+      <div className="studio">
+        <video
+          className="print-process"
+          ref={movie}
+          aria-label="IMBUE printer tracing the rim of a spiral vase"
+          muted
+          loop
+          playsInline
+          preload="none"
+          src={movieError ? undefined : '/print.mp4'}
+          poster="/print.webp"
+          onError={() => breakMovie(true)}
         />
-        {live && !unavailable && (
-          <ModelCanvas
-            pause={paused || hidden || viewer}
-            failed={() => fail(true)}
-            ready={() => show(true)}
-          />
-        )}
-        <svg className="sketch" viewBox="0 0 820 540" aria-hidden="true">
-          <path
-            d="M220 121C104 79 120 204 173 153C207 119 87 143 74 224C64 284 132 306 180 307"
-            fill="none"
-            stroke="white"
-            strokeWidth="3.3"
-            strokeLinecap="round"
-            strokeDasharray="9 9"
-          />
-          <path
-            style={{ animationPlayState: paused ? 'paused' : 'running' }}
-            d="M609 42q0 28-24 32 24 3 24 34 2-30 25-34-22-2-25-32M647 79q0 15-13 17 13 2 13 18 1-16 13-18-12-1-13-17M106 305q0 20-18 23 18 3 18 24 1-21 18-24-16-2-18-23"
-            fill="#fff"
-          />
-        </svg>
-        {!unavailable && (
-          <div className="controls">
-            <button className="explore" onClick={open}>
-              <Box size={16} />
-              View in 3D
-            </button>
-            {loaded && <PlayButton paused={paused} click={() => pause(!paused)} />}
-          </div>
-        )}
+        <div className="controls">
+          <button className="explore" onClick={open}>
+            <Box size={17} /> View in 3D
+          </button>
+          {!movieError && <PlayButton paused={paused} click={() => pause(!paused)} />}
+        </div>
       </div>
       {viewer && (
         <Modal style="viewer" label="3D studio" close={() => view(false)}>
           <div className="model-preview">
-            <div className="model-heading">
-              <Rotate3D size={18} /> Drag to rotate
-            </div>
+            {!failed && (
+              <div className="model-heading">
+                <Rotate3D size={18} /> Drag to rotate
+              </div>
+            )}
             {failed ? (
               <p>3D preview unavailable on this device.</p>
             ) : (
@@ -162,31 +179,33 @@ export default function StudioView({ hidden }: { hidden: boolean }) {
                 failed={() => warn(true)}
               />
             )}
-            <div className="zoom-panel">
-              <PlayButton paused={!rotating} click={() => spin(!rotating)} />
-              <button
-                className="icon"
-                disabled={zoom <= 0.8}
-                aria-label="Zoom out"
-                onClick={() => scale(Math.max(0.8, zoom - 0.2))}
-              >
-                <ZoomOut size={19} />
-              </button>
-              <button
-                className="icon"
-                disabled={zoom >= 1.59}
-                aria-label="Zoom in"
-                onClick={() => scale(Math.min(1.6, zoom + 0.2))}
-              >
-                <ZoomIn size={19} />
-              </button>
-            </div>
+            {!failed && (
+              <div className="zoom-panel">
+                <PlayButton paused={!rotating} click={() => spin(!rotating)} />
+                <button
+                  className="icon"
+                  disabled={zoom <= 0.8}
+                  aria-label="Zoom out"
+                  onClick={() => scale(Math.max(0.8, zoom - 0.2))}
+                >
+                  <ZoomOut size={19} />
+                </button>
+                <button
+                  className="icon"
+                  disabled={zoom >= 1.59}
+                  aria-label="Zoom in"
+                  onClick={() => scale(Math.min(1.6, zoom + 0.2))}
+                >
+                  <ZoomIn size={19} />
+                </button>
+              </div>
+            )}
           </div>
           <section className="choices">
-            <h2>3D studio</h2>
-            <p>Try a colour on an illustrative model. Actual prints and finishes may vary.</p>
+            <h2>Material studio</h2>
+            <p>Choose a design and preview its colour. Actual prints and finishes may vary.</p>
             <div className="filters">
-              {names.map((name, i) => (
+              {names.slice(0, 3).map((name, i) => (
                 <button
                   key={name}
                   aria-pressed={i === model}

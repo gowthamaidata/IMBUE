@@ -30,7 +30,7 @@ export function order(items: Item[]) {
   )
 }
 export const categories: Record<string, { art: string; label: string; tone: string }> = {
-  Keychains: { art: 'key', label: 'Keychains', tone: 'lemon' },
+  Keychains: { art: 'pinwheel', label: 'Keychains', tone: 'lemon' },
   'Home Decor': { art: 'decor', label: 'Home Decor', tone: 'mint' },
   'Travel accessories': { art: 'travel', label: 'Travel Accessories', tone: 'coral' },
   'Household Collections': { art: 'home', label: 'Household', tone: 'lilac' },

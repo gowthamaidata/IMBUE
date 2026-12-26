@@ -11,3 +11,6 @@ playwright-report/
 next-env.d.ts
 artwork/studio.glb
 IMBUE-Demo.html
+
+__pycache__/
+*.pyc
