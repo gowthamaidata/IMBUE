@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Trash2,
 } from 'lucide-react'
+import { filaments } from '@/lib/filaments'
 import PrintStory from './PrintStory'
 import { BlurText } from './BlurText'
 import StudioView from './Studio'
@@ -39,6 +40,7 @@ const socials = [
 ]
 
 export default function Store({ products }: { products: Product[] }) {
+  const [finish, setFinish] = useState(filaments[0])
   const byId = new Map(products.map((p) => [p.id, p]))
   const groups = [...new Set(products.map((p) => p.category))]
   const rank = Object.keys(categories)
@@ -233,12 +235,12 @@ export default function Store({ products }: { products: Product[] }) {
               </div>
               <h1>
                 <BlurText text="Your ideas," /> <br />
-                <em>
+                <em style={{ color: finish.tip }}>
                   <BlurText text="in 3D." delay={180} />
                 </em>
               </h1>
               <p>
-                Personalised gifts, home decor and everyday objects. Choose a design or bring your own.
+                Choose a piece from our collection or bring us a sketch. We’ll print it layer by layer.
               </p>
               <div className="cta">
                 <button className="pill primary" onClick={() => browse()}>
@@ -248,14 +250,32 @@ export default function Store({ products }: { products: Product[] }) {
                   Custom order <ArrowUpRight size={18} />
                 </button>
               </div>
+              <div className="filaments" role="group" aria-label="Vase finish">
+                {filaments.map((f) => (
+                  <button
+                    key={f.name}
+                    aria-label={f.name}
+                    title={f.name}
+                    aria-pressed={finish === f}
+                    onClick={() => setFinish(f)}
+                  >
+                    <span
+                      style={{ background: 'linear-gradient(145deg,' + f.tip + ',' + f.base + ')' }}
+                    />
+                  </button>
+                ))}
+                <span aria-live="polite">
+                  Vase finish <b>{finish.name}</b>
+                </span>
+              </div>
               <a className="scroll-cue micro" href="#process">
                 <ArrowDown size={16} /> Explore the process
               </a>
             </div>
-            <StudioView hidden={!!panel} />
+            <StudioView finish={finish} hidden={!!panel} />
           </div>
         </div>
-        <PrintStory />
+        <PrintStory finish={finish} />
         <section id="categories" className="wrap categories">
           <div className="section-title">
             <h2>Shop by category</h2>
@@ -294,6 +314,10 @@ export default function Store({ products }: { products: Product[] }) {
               <option value="Name">Name A–Z</option>
             </select>
           </div>
+          <p className="collection-note">
+            Explore each design in 3D. Sample renders show the shape and colour options. Actual prints
+            may vary.
+          </p>
           <div className="filters">
             {[all, ...groups].map((g) => (
               <button

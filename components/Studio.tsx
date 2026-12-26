@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Box, Check, Pause, Play, Rotate3D, ZoomIn, ZoomOut } from 'lucide-react'
 import { Modal, WhatsApp } from './ShopUI'
+import type { Filament } from '@/lib/filaments'
 import type { Studio } from '@/lib/studio'
 import { whatsapp } from '@/lib/shop'
 
 const names = ['Vase', 'Elephant', 'Planter', 'Star charm']
-const colours = ['#009eac', '#ff6745', '#a789fa', '#ffb70f', '#2861e9', '#f679a1']
-const finishes = ['Teal', 'Coral', 'Lilac', 'Marigold', 'Blue', 'Pink']
+const colours = ['#009eac', '#ff6745', '#a789fa', '#ffb70f', '#2861e9', '#f679a1', '#818b96']
+const finishes = ['Teal', 'Coral', 'Lilac', 'Marigold', 'Blue', 'Pink', 'Pewter']
 
 function ModelCanvas({
   pause,
@@ -75,7 +76,7 @@ function PlayButton({ paused, click }: { paused: boolean; click: () => void }) {
   )
 }
 
-export default function StudioView({ hidden }: { hidden: boolean }) {
+export default function StudioView({ hidden, finish }: { hidden: boolean; finish: Filament }) {
   const movie = useRef<HTMLVideoElement>(null)
   const [paused, pause] = useState(true)
   const [visible, inView] = useState(false)
@@ -132,7 +133,7 @@ export default function StudioView({ hidden }: { hidden: boolean }) {
   }, [paused, visible, hidden, viewer, movieError])
   function open() {
     select(0)
-    paint(0)
+    paint(finish.studio)
     scale(1)
     spin(false)
     view(true)
@@ -143,6 +144,7 @@ export default function StudioView({ hidden }: { hidden: boolean }) {
       <div className="studio">
         <video
           className="print-process"
+          style={{ filter: finish.grade }}
           ref={movie}
           aria-label="IMBUE printer tracing the rim of a spiral vase"
           muted

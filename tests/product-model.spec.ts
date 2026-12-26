@@ -66,3 +66,26 @@ test('unavailable models keep the static image and ordering controls', async ({ 
   await dialog.getByRole('button', { name: 'Add to bag' }).click()
   await expect(dialog.getByRole('link', { name: 'Checkout via WhatsApp' })).toBeVisible()
 })
+
+test('the full sample collection opens on demand', async ({ page }) => {
+  test.setTimeout(180000)
+  await page.goto('/')
+  for (const name of [
+    'Canoe Keychain',
+    'The Heartkeeper',
+    'Charming Elephant Pair',
+    'TwistGo Toothbrush Holder',
+    'Meow Hook',
+    'Tripod Tray',
+  ]) {
+    await page.getByRole('button', { name: 'View ' + name, exact: true }).click()
+    const panel = page.getByRole('dialog')
+    await panel.getByRole('button', { name: 'View in 3D' }).click()
+    await expect(panel.getByRole('button', { name: 'Reset view' })).toBeVisible({ timeout: 30000 })
+    await panel.getByRole('button', { name: 'Coral', exact: true }).click()
+    await panel.getByRole('button', { name: 'Back to image' }).click()
+    await expect(panel.getByLabel('Colour preference')).toHaveValue('Coral')
+    await page.keyboard.press('Escape')
+    await expect(panel).toHaveCount(0)
+  }
+})

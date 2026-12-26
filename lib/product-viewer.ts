@@ -59,7 +59,7 @@ export async function mountProduct(
   rim.position.set(2, 3, -4)
   scene.add(holder, key, rim, new T.HemisphereLight(0xf8fcff, 0xe1ecff, 0.86))
 
-  camera.position.set(1.1, 0.53, 4.36)
+  camera.position.set(1.1, asset.elevation ?? 0.53, 4.36).setLength(4.53)
   const orbit = new OrbitControls(camera, canvas)
   orbit.enablePan = false
   orbit.minDistance = 1.75

@@ -5,3 +5,7 @@
 - These are design examples. The owner will supply final imagery and models.
 
 Run `blender -b -P artwork/keychains.py && node artwork/posters.mjs` from the repo root on Linux to reproduce the GLB and WebP files. The keychain script uses Blender 4.3. For a direct replacement, use the paths and Filament material name in lib/product-models.ts. Do not upload proprietary production CAD as a public asset.
+
+## Studio collection
+
+The canoe charm, heart frame, elephant pair, brush case, cat hook and raised tray are original Blender studies based on the catalogue descriptions and previous sketches. They illustrate possible forms and finishes. They have no manufacturing dimensions or printability guarantees. Rebuild using Blender 4.3 from the repository root with `blender -b --python-exit-code 1 -P artwork/collection.py`. The optional ONLY environment variable takes comma-separated product IDs. Both formats go to public/models. The viewer tints Filament independently of Champagne and Onyx. Tune the optional camera elevation in lib/product-models.ts for shallow or upright pieces.

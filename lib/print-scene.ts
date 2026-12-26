@@ -1,3 +1,4 @@
+import type { Filament } from './filaments'
 import * as T from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
@@ -17,17 +18,14 @@ function radius(u: number, theta: number) {
 function surface() {
   const pos: number[] = [],
     idx: number[] = [],
-    colour: number[] = []
-  const start = new T.Color('#0864be'),
-    end = new T.Color('#1edbca')
+    uv: number[] = []
   for (let i = 0; i <= bands; i++) {
-    const u = i / bands,
-      shade = start.clone().lerp(end, u ** 1.3)
+    const u = i / bands
     for (let j = 0; j < steps; j++) {
       const t = (tau * j) / steps,
         r = radius(u, t)
       pos.push(cos(t) * r, 2.74 * u, -sin(t) * r)
-      colour.push(shade.r, shade.g, shade.b)
+      uv.push(j / steps, u)
       const a = i * steps + j,
         b = i * steps + ((j + 1) % steps)
       if (i) idx.push(a - steps, b - steps, a, b - steps, b, a)
@@ -35,7 +33,8 @@ function surface() {
   }
   const geo = new T.BufferGeometry()
   geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-  geo.setAttribute('color', new T.Float32BufferAttribute(colour, 3))
+  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  geo.setAttribute('color', new T.BufferAttribute(new Float32Array(pos.length), 3))
   geo.setIndex(idx)
   geo.computeVertexNormals()
   return geo
@@ -68,7 +67,25 @@ export function printScene(canvas: HTMLCanvasElement) {
   light(0x80dfff, 4.6, 2, 3, -4)
   light(0xbceafa, 1.15, 3, 0, 2)
   const shell = surface()
-  const silk = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.26 })
+  // One rounded extrusion profile per simulated layer, mipmapped for distant views.
+  const profile = new Uint8Array(16)
+  for (let i = 0; i < profile.length; i++)
+    profile[i] = Math.round(127 * (1 - cos((tau * i) / profile.length)))
+  const grooves = new T.DataTexture(profile, 1, 16, T.RedFormat)
+  grooves.wrapT = T.RepeatWrapping
+  grooves.repeat.y = bands
+  grooves.generateMipmaps = true
+  grooves.minFilter = T.LinearMipmapLinearFilter
+  grooves.magFilter = T.LinearFilter
+  grooves.needsUpdate = true
+  const silk = new T.MeshStandardMaterial({
+    vertexColors: true,
+    bumpMap: grooves,
+    bumpScale: 0.0018,
+    roughness: 0.37,
+    metalness: 0.21,
+  })
+  let previous: Filament | undefined
   const inside = new T.MeshStandardMaterial({ side: T.BackSide, color: 0x033751, roughness: 0.7 })
   scene.add(new T.Mesh(shell, silk), new T.Mesh(shell, inside))
   const edge = new T.BufferGeometry()
@@ -197,7 +214,20 @@ export function printScene(canvas: HTMLCanvasElement) {
   }
   let width = 0,
     height = 0
-  function render(layer: number, flight: number, offset: number) {
+  function render(layer: number, flight: number, offset: number, finish: Filament) {
+    if (previous !== finish) {
+      previous = finish
+      const base = new T.Color(finish.base),
+        tip = new T.Color(finish.tip)
+      const colors = shell.getAttribute('color')
+      for (let i = 0; i <= bands; i++) {
+        const shade = base.clone().lerp(tip, (i / bands) ** 1.3)
+        for (let j = 0; j < steps; j++) colors.setXYZ(i * steps + j, shade.r, shade.g, shade.b)
+      }
+      colors.needsUpdate = true
+      inside.color.copy(base).multiplyScalar(0.55)
+      seam.material.color.copy(tip)
+    }
     const w = canvas.clientWidth,
       h = canvas.clientHeight
     if (!w || !h) return
@@ -253,6 +283,7 @@ export function printScene(canvas: HTMLCanvasElement) {
         }
       })
       mats.forEach((mat) => mat.dispose())
+      grooves.dispose()
       reflections.dispose()
       renderer.dispose()
     },

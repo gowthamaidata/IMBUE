@@ -50,3 +50,13 @@ test('scroll grows the object and enters its opening, with a direct link back to
   await expect(page.locator('#categories')).toBeInViewport()
   expect(errors).toEqual([])
 })
+
+test('the finish follows the vase into the print study and viewer', async ({ page }) => {
+  await page.goto('/')
+  const finish = page.getByRole('button', { name: 'Pewter', exact: true })
+  await finish.click()
+  await expect(finish).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#process .micro')).toContainText('Pewter')
+  await page.getByRole('button', { name: 'View in 3D' }).click()
+  await expect(page.getByRole('dialog').getByText('Colour · Pewter')).toBeVisible()
+})

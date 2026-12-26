@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowRight, MoveHorizontal } from 'lucide-react'
+import type { Filament } from '@/lib/filaments'
 import type { printScene } from '@/lib/print-scene'
 
 const stages = [
@@ -32,7 +33,7 @@ const stages = [
 const limit = 160
 const clamp = (x: number) => Math.min(Math.max(0, x), 1)
 
-export default function PrintStory() {
+export default function PrintStory({ finish }: { finish: Filament }) {
   const track = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -118,12 +119,12 @@ export default function PrintStory() {
   }, [])
   useEffect(() => {
     if (!live) return
-    const draw = () => engine.current?.render(layer, peek === null ? dive : 0, angle)
+    const draw = () => engine.current?.render(layer, peek === null ? dive : 0, angle, finish)
     draw()
     const size = new ResizeObserver(draw)
     size.observe(canvas.current!)
     return () => size.disconnect()
-  }, [live, layer, dive, angle, peek])
+  }, [live, layer, dive, angle, peek, finish])
   function jump(to: number) {
     hover(null)
     setValue(to)
@@ -150,7 +151,7 @@ export default function PrintStory() {
         <div className="wrap process-inner">
           <div className="process-copy">
             <div className="micro">
-              <span className="rule" /> The print process
+              <span className="rule" /> Print study · {finish.name}
             </div>
             <div className="chapter-window">
               <div className="chapters" style={{ transform: 'translateX(-' + phase * 100 + '%)' }}>
@@ -165,7 +166,12 @@ export default function PrintStory() {
           </div>
           <div className="process-model">
             {fallback && (
-              <img src="/print.webp" alt="Ribbed spiral vase on the print bed" loading="lazy" />
+              <img
+                style={{ filter: finish.grade }}
+                src="/print.webp"
+                alt="Ribbed spiral vase on the print bed"
+                loading="lazy"
+              />
             )}
             <canvas
               ref={canvas}

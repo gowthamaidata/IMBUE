@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: #eef1f4;
+  background: radial-gradient(ellipse at 42% 28%, #fafaf8 0%, #e5eaec 95%);
   overflow: hidden;
 }
 .preview .badge {
@@ -187,5 +187,17 @@
   .tools button {
     width: 31px;
     height: 31px;
+  }
+}
+.preview :global(.photo) {
+  object-fit: contain;
+  filter: drop-shadow(3px 15px 10px #17293022);
+}
+:global(.card) .preview :global(.photo) {
+  padding: 5%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(.card:hover) .preview :global(.photo) {
+    transform: translateY(-2%) scale(1.06);
   }
 }

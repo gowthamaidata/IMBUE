@@ -1,0 +1,9 @@
+# IMBUE · Studio edition
+
+Act as the creative director and real-time 3D engineer for a client demo of IMBUE Creations. Start from main at 1d7228e. Work on presentation only. Make a customer's first interaction feel like choosing a filament in a quiet design studio. Preserve the actual eight product names, prices, images, inventory, WhatsApp drafts and existing admin boundaries.
+
+Open on a full-scale printer close-up with an editorial serif headline, a small technical caption, a direct shop button and a custom design route. Give the visitor immediate control of the colour treatment. Carry that choice into the scroll-driven vase, using real geometry, fine layer detail, soft reflections, a warm nozzle and a dark graphite surround. Keep cool teal as the signature colour. Offer restrained alternatives. Distinguish a visual study from actual inventory. Keep motion optional, avoid scroll hijacking and retain a direct path to shopping.
+
+Resolve the dark studio into an airy, mineral-grey catalogue. Use large, softly lit renders and consistent spacing. Model the six missing examples from the product descriptions and sketches, with rounded edges, believable thickness and distinct material details. Label illustrative previews. Allow rotation, zoom and colour selection on demand for every example. Give uploaded photography priority. Do not load eight WebGL scenes on page load.
+
+Use the local UI UX Pro Max scroll storytelling guidance, the sequencing in [Scrolltide](https://www.scrolltide.co/), the composition of [Draftly](https://www.draftly.space/) and the [Three.js material guide](https://threejs.org/docs/pages/MeshPhysicalMaterial.html). Keep the existing React Bits text reveal. Verify desktop and phone layouts, keyboard controls, reduced motion, static fallbacks, the shopping path and the release build before publishing.
