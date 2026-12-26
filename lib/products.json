@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pinwheel-keychain",
+    "name": "Pinwheel Keychain",
+    "category": "Keychains",
+    "price": 20,
+    "description": "All colors available Packing + Delivery Charges Applicable",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "star-keychain",
+    "name": "Star Keychain",
+    "category": "Keychains",
+    "price": 30,
+    "description": "All Colors Available Packing + Delivery Charges Applicable",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "canoe-keychain",
+    "name": "Canoe Keychain",
+    "category": "Keychains",
+    "price": 20,
+    "description": "Custom colors available + Delivery Charges Applicable",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "the-heartkeeper",
+    "name": "The Heartkeeper",
+    "category": "Home Decor",
+    "price": 219,
+    "description": "Custom colors available Packing + Delivery Charges Applicable",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "charming-elephant-pair",
+    "name": "Charming Elephant Pair",
+    "category": "Home Decor",
+    "price": 399,
+    "description": "All Colours Available Packing + Delivery Charges Additional Trunks up for prosperity and good luck! This stunning Elephant Statue brings good vibes and clean aesthetics to any room. These adorable elephant figurines bring a touch of charm to any space. Perfect for shelves, desks, bedside tables, or gifting! Available individually or as a matching pair. Weight: 108g + 57g DM us to order yours! Follow @imbue.in for more cool prints ️",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "twistgo-toothbrush-holder",
+    "name": "TwistGo Toothbrush Holder",
+    "category": "Travel accessories",
+    "price": 199,
+    "description": "All Colours Available Packing + Delivery Charges Applicable Twist, Pack & Go! Meet your perfect travel companion Going on a trip? Keep your toothbrush neatly stored wherever you go. Just twist to open, pack your brush, and you're ready to roll! Convenient travel storage Easy twist-to-open design Compact and travel-friendly Weight: 60g DM us to order yours! Follow @imbue.in for more cool prints ️",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "meow-hook",
+    "name": "Meow Hook",
+    "category": "Household Collections",
+    "price": 39,
+    "description": "All Colours Available Packing + Delivery Charges Applicable Meet your new favorite feline helper! This sleepy kitty is more than just adorable. Purr-fect little hanger ready to add charm, character, and a touch of cat magic to your space. Made for cat lovers! Would you give this charming kitty a home? Weight: 15g DM us to order yours! Follow @imbue.in for more cool prints ️",
+    "stock": null,
+    "images": []
+  },
+  {
+    "id": "tripod-tray",
+    "name": "Tripod Tray",
+    "category": "Household Collections",
+    "price": 259,
+    "description": "All Colors Available + Delivery Charges Applicable",
+    "stock": null,
+    "images": []
+  }
+]

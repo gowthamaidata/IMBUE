@@ -1,0 +1,13 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+.imbue/
+*.tsbuildinfo
+test-results/
+playwright-report/
+*.log
+next-env.d.ts
+artwork/studio.glb
+IMBUE-Demo.html
